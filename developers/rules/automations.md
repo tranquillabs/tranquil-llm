@@ -106,6 +106,13 @@ describe that page.
   and `tabs.find`, `tabs.all` and `tabs.open` stay in that pane. The run card offers Run only
   while that tab is on a page the script's `sites=` allows, and opens the page a run block names
   with `page=`, or one page per site.
+- **A run asks and tells the person through its `RunPrompts`** (`types/run-prompts.ts`): the
+  permissions prompt, `ui.confirm`, `ui.notify`, and a run that was refused or failed. Toasts
+  are the default (`lib/run-prompts.js`); a workbook step passes its card's with
+  `runManager.run({ prompts })` (`ui/workbook/service.ts`). Nothing else calls
+  `atom.notifications` for a run. Whether to ask, and what a missing answer means, stays with
+  the caller (`lib/consent.js`, `UiCap.confirm`); a question is plain text, and whatever shows
+  it makes it safe for where it shows.
 - **`sites=` is required with any browser key.** The runner refuses a header without it
   (`parseHeader` in `lib/permissions.js`), and the SDK's guard allows no page with an empty list
   (`siteAllowed` in `deno/guard.ts`), so either holds without the other. `sites=*` is any web

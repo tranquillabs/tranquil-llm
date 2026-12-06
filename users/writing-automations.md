@@ -163,6 +163,8 @@ A script run as a workbook step works in the pane to the workbook's right:
   Run. The step's Run is offered only while that tab is on a page the script's `sites=` allows.
 - `tabs.find` and `tabs.all` see only the tabs in that pane, and `tabs.open(url)` opens there,
   in front, without taking focus from the workbook.
+- `ui.confirm` and `ui.notify` show in the step's card, as plain text, where another run shows
+  a toast. A notice stays in the card only while the step runs; the output keeps it.
 - The step's card has a button for each page it can open there: one per site in `sites=`
   (`https://<site>/`), or a blank browser tab for `sites=*`. To start on one page instead, name
   it on the step's run block with `page=`. It must be on one of the script's sites:
@@ -205,7 +207,9 @@ await context.result({ status });
   methods, or `null`.
 - To submit (only if the task says so): `@permissions submit`, then
   `if (await ui.confirm("Submit the application?")) await tab.click(…)`. It is false when the
-  person says no, after a minute, or at once in a run nobody started by hand.
+  person says no, after a minute, or at once in a run nobody started by hand. The question and
+  its answer go in the run's output (`Asked: …`, then `Answer: allowed` or
+  `Answer: not allowed`), so don't log them yourself.
 
 ## Targets
 
