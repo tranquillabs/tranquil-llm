@@ -54,5 +54,10 @@ ppm stub returning `[]`) caused bugs that following Pulsar would have avoided.
   resolves it, so a test outside the app won't show it. To load a module from another folder, use
   Node's `createRequire(<file in that folder>)`, as tranquil-automations' `lib/browser-pages.js`
   does to reach the app's `node_modules`.
+- **`buildTextEditor()` makes an editor that can't scroll in a pane.** `autoHeight` defaults to
+  true, so the editor grows to the height of its text and the pane cuts it off. The workspace
+  passes `autoHeight: false` for a file it opens (`openTextFile`, `src/workspace.js`); an editor
+  built by hand for a pane needs `atom.workspace.buildTextEditor({ autoHeight: false })`. Leave
+  it true only for an editor that sits inside a page and should grow, as a workbook's inputs do.
 
 Related: [owned-packages.md](owned-packages.md), [keyboard.md](keyboard.md).
