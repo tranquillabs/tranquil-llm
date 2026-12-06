@@ -23,7 +23,7 @@ since Pulsar's window has Node.js and no context isolation.
 
 - **Use the module, never a copy:** the tab view, `cz-init.js`, `har.js`,
   `window-session-cleanup.js` and the runner (through `tranquil-automations/lib/browser-pages.js`,
-  which finds it through the app) all do. The sandboxed preload, the SDK's `deno/guard.ts` and the
+  which finds it through the app) all do. The sandboxed preload, the SDK's `deno/sites.ts` and the
   security lint can't require it; tranquil-test-suite's `lint/browser_contract_test.ts` holds their
   copies to it.
 - **A new page setting** goes in `PAGE_PREFERENCES` and in the lint's copy in the same change.

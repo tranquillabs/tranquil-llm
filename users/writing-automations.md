@@ -157,6 +157,24 @@ Which tab a script gets:
   (a registered command), `{ kind: "url", url }` (a page load), or `{ kind: "workbook", path,
   folder }` (a workbook step; `folder` is the workbook's data folder).
 
+A script run as a workbook step works in the pane to the workbook's right:
+
+- `tabs.active()` and `tabs.triggered()` are both the tab showing there when the person clicked
+  Run. The step's Run is offered only while that tab is on a page the script's `sites=` allows.
+- `tabs.find` and `tabs.all` see only the tabs in that pane, and `tabs.open(url)` opens there,
+  in front, without taking focus from the workbook.
+- The step's card has a button for each page it can open there: one per site in `sites=`
+  (`https://<site>/`), or a blank browser tab for `sites=*`. To start on one page instead, name
+  it on the step's run block with `page=`. It must be on one of the script's sites:
+
+  ````md
+  ```run read-form page=http://localhost:3000/new-customer.html
+  automations/read-form.ts
+  ```
+  ````
+
+- A step's data goes in `context.trigger.folder`, the folder named after the workbook.
+
 ## The SDK form methods
 
 ```ts

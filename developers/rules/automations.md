@@ -101,10 +101,16 @@ describe that page.
   `RunManager.startTab`): the focused browser tab, else the one web page showing in a pane. No
   guess from history; none or several fails, naming `tabs.find`, `tabs.open` and
   `tabs.triggered`.
+- **A workbook step's tab is the one to the workbook's right** (`lib/workbook-tabs.js`), passed
+  to `runManager.run({ tab })` with its pane. `tabs.active()` and `tabs.triggered()` return it,
+  and `tabs.find`, `tabs.all` and `tabs.open` stay in that pane. The run card offers Run only
+  while that tab is on a page the script's `sites=` allows, and opens the page a run block names
+  with `page=`, or one page per site.
 - **`sites=` is required with any browser key.** The runner refuses a header without it
   (`parseHeader` in `lib/permissions.js`), and the SDK's guard allows no page with an empty list
   (`siteAllowed` in `deno/guard.ts`), so either holds without the other. `sites=*` is any web
-  page and stands alone; `ANY_SITE` is in both files, held together by
+  page and stands alone. The rule itself (`sitesAllow`, `ANY_SITE`) is in `deno/sites.ts`, which
+  the workbook view imports too; the runner's `ANY_SITE` in `lib/permissions.js` is held to it by
   `test/lib/permissions_test.ts`.
 - **Every CDP call times out at 30 s** (`deno/cdp.ts`). Don't `evaluate` a promise that waits on
   a person; poll with `waitFor`.
