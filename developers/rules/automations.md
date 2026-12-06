@@ -78,7 +78,7 @@ describe that page.
   structure instead ("a hidden checkbox behind a button group").
 - Page-specific knowledge belongs in a map, never in the runtime. A new map field is added only
   when a real page needs it.
-- **SDK: Map Custom Parts** (a built-in script, `deno/map-custom-parts.ts`, `tabs` only)
+- **SDK: Map Custom Parts** (a built-in script, `deno/map-custom-parts.ts`, `tabs sites=*`)
   drafts a map from the live page; it only keeps a selector it verified. **SDK: Check
   Custom Parts** checks a script's targets and parts. Neither is part of the script API.
 - Third-party widgets are tested in tranquil-test-suite, never in the SDK's own tests.
@@ -101,6 +101,11 @@ describe that page.
   `RunManager.startTab`): the focused browser tab, else the one web page showing in a pane. No
   guess from history; none or several fails, naming `tabs.find`, `tabs.open` and
   `tabs.triggered`.
+- **`sites=` is required with any browser key.** The runner refuses a header without it
+  (`parseHeader` in `lib/permissions.js`), and the SDK's guard allows no page with an empty list
+  (`siteAllowed` in `deno/guard.ts`), so either holds without the other. `sites=*` is any web
+  page and stands alone; `ANY_SITE` is in both files, held together by
+  `test/lib/permissions_test.ts`.
 - **Every CDP call times out at 30 s** (`deno/cdp.ts`). Don't `evaluate` a promise that waits on
   a person; poll with `waitFor`.
 - **`tab.evaluate(fn)` runs through CDP `Runtime.callFunctionOn`**, so it bypasses the page's CSP.

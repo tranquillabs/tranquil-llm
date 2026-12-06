@@ -128,12 +128,22 @@ run. Climb only as far as the task needs:
 | `submit` | also submitting a form (includes `forms`) |
 | `page-js` | `evaluate` and `waitFor(fn)`: your own code inside the page (includes `tabs`) |
 | `browser` | all of the above |
-| `sites=` | the only sites it may act on: `sites=jobs.example.com,*.example.org` |
+| `sites=` | the only sites it may act on: `sites=jobs.example.com,*.example.org`, or `sites=*` for any web page |
 | `read=`, `write=`, `net=` | files and hosts, e.g. `read=resume.pdf write=out.json` |
+| `clipboard` | read and write the system clipboard |
+| `env=` | environment variables, by name: `env=API_TOKEN` |
+| `run=` | run those programs, as the person (full user privilege): `run=git` |
+| `import=` | import modules from hosts beyond `jsr.io` |
+| `none` | nothing: no files, network or browser (the header is still required) |
 
-A script acts only on web pages (http and https), with or without `sites=`: never on a local
-file or the browser's own pages, such as its start page. `tabs.find` and `tabs.all` see only web
-tabs.
+Any browser key needs `sites=`. A header without it is refused before the run, with "@permissions
+grants the browser but no sites=: add the sites it works on (sites=example.com) or sites=* for any
+web page". Name the sites when the task has them; use `sites=*` only for a script meant for any
+page, such as one that works on whatever page is showing. `*` goes on its own: `sites=*,example.com`
+is refused.
+
+A script acts only on web pages (http and https): never on a local file or the browser's own
+pages, such as its start page. `tabs.find` and `tabs.all` see only web tabs.
 
 Which tab a script gets:
 

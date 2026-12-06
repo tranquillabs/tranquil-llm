@@ -65,6 +65,20 @@ Deno.test("the guide's error table lists exactly the SDK's error codes", async (
   assert(ok, `the error table does not match the SDK's ErrorCode:\n${errors}`);
 });
 
+Deno.test("the guide's permission table lists exactly the runner's header keys", () => {
+  // The runner's parser is plain CommonJS that requires nothing, so it is evaluated directly, as
+  // tranquil-automations' own permissions test does.
+  const runner = { exports: { KNOWN_KEYS: [] as string[] } };
+  const source = Deno.readTextFileSync(new URL(import.meta.resolve("tranquil-automations/lib/permissions.js")));
+  new Function("module", "exports", source)(runner, runner.exports);
+  // Rows of the table whose header starts `| Key |`; each row's first cell names one or more keys.
+  const table = guide.slice(guide.indexOf("| Key |")).split("\n\n")[0];
+  const keys = [...table.matchAll(/^\| (.+?) \|/gm)]
+    .flatMap((m) => [...m[1].matchAll(/`([a-z-]+)=?`/g)].map((k) => k[1]));
+  assert(keys.length > 0, "found the permission table");
+  assertEquals(keys.toSorted(), [...runner.exports.KNOWN_KEYS, "none"].toSorted());
+});
+
 Deno.test("every TypeScript example starts with the pointer and type-checks against the SDK", async () => {
   const blocks = [...guide.matchAll(/```ts\n([\s\S]*?)```/g)].map((m) => m[1]);
   assert(blocks.length >= 3, "found the examples");

@@ -5,6 +5,7 @@
     "@std/fs": "jsr:@std/fs@^1",
     "@std/path": "jsr:@std/path@^1",
     "tranquil-llm/": "./",
+    "tranquil-automations/": "../tranquil-automations/",
     "tranquil/automation": "../tranquil-automations/deno/mod.ts",
     "tranquil/automation/testing": "../tranquil-automations/deno/testing.ts"
   },
