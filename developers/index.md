@@ -37,7 +37,7 @@ these files are relative to where they sit in tranquil-llm: `rules/git.md` here 
 | [rules/owned-packages.md](rules/owned-packages.md) | changing behavior that comes from Pulsar or a third-party package; adding or loading a package |
 | [rules/pulsar.md](rules/pulsar.md) | using Pulsar's workspace, opener, menu, palette or config APIs |
 | [rules/settings.md](rules/settings.md) | adding or reading a package setting |
-| [rules/tests.md](rules/tests.md) | adding or moving a test |
+| [rules/tests.md](rules/tests.md) | adding or moving a test; writing or running a smoke suite |
 | [rules/paths.md](rules/paths.md) | reaching another repo, a fixed place in this one, or Tranquil's config folder, from code |
 | [rules/browser.md](rules/browser.md) | touching browser tabs, webviews, the page bridge, IPC channels, or code run in pages |
 | [rules/keyboard.md](rules/keyboard.md) | adding or fixing a shortcut, focus handling, menu accelerators |

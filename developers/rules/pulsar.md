@@ -39,6 +39,11 @@ ppm stub returning `[]`) caused bugs that following Pulsar would have avoided.
   only by `beforeGroupContaining`/`afterGroupContaining`. Selector specificity decides which
   duplicate wins, not order. To sit above another package's group, give the leading item
   `beforeGroupContaining: ["their:command"]` and keep a trailing separator.
+- **Taking another package's context-menu item off one kind of element** needs no change to that
+  package. Add an item with the same label and `visible: false` on a selector more specific than
+  theirs: items for an element merge by label, and the more specific selector's item is kept,
+  whichever was added first (`src/menu-helpers.js` `merge`). Worked example: **Markdown Preview**
+  on a workbook's file in the tree view, in tranquil-automations `lib/workbook-mode-control.js`.
 - **`getActivePackage('command-palette')` always returns null.** To change the palette (the MRU
   sort in tranquil-config), track commands with `atom.commands.onDidDispatch`, install the sort
   lazily on the first `command-palette:toggle`, find the list via `atom.workspace.getModalPanels()`

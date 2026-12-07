@@ -7,7 +7,8 @@ How changes are tested, debugged and paced on this project.
 ## Manual testing comes first
 
 Make the change, write down what to test, and wait. Don't run GUI verification (the `verify`
-workflow, a CDP-driven check) after a change unless asked.
+workflow, a CDP-driven check) after a change unless asked. A smoke suite is run only when
+[tests.md](tests.md#smoke-suites) calls for it, and then the least that covers the change.
 
 **The tests go in a markdown checklist file,** not only in the reply: tranquil-test-suite
 `manual/YYYY-MM-DD-<topic>.md`, dated by when the step was built, on the step's branch there. Each

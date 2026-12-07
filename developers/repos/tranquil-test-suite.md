@@ -15,7 +15,7 @@ The security lint: [tools/lint-security.md](../tools/lint-security.md).
 
 | Path | What it holds |
 | --- | --- |
-| `smoke/` | GUI smoke tests: `main_test.ts` and `sdk_test.ts` (runners), `lib/` (`launch.ts`, `cdp.ts`, `sdk.ts`, `fixture-server.ts`), `suites/` (one file per feature), `atom-home/config.cson` |
+| `smoke/` | GUI smoke tests: `main_test.ts` and `sdk_test.ts` (runners), `suite-list.ts` (every suite, once), `lib/` (`launch.ts`, `cdp.ts`, `sdk.ts`, `fixture-server.ts`), `suites/` (one file per feature), `atom-home/config.cson` |
 | `fixtures/` | small tracked files the suites open, and pages served by `serve:fixtures` |
 | `conformance/` | WPT accessible-name conformance for the SDK, with its third-party test data |
 | `lint/` | the security lint (`security.ts` rules, `run-security.ts` runner, `security.jsonc`) and its tests |
