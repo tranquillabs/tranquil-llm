@@ -104,6 +104,14 @@ Use the real type. When it is not obvious, reach for these:
 Plain JavaScript is typed too, through JSDoc, so the editor checks it as strictly as TypeScript.
 tranquil-automations' `lib/` is the model: `jsconfig.json` turns on `checkJs` and `strict` for it,
 and maps `electron` to tranquil-client's declarations, since the package doesn't install Electron.
+Its `ui/` has a `jsconfig.json` of its own for the Svelte side's plain JavaScript (the mount, the
+pane adapter, each feature's entry file): ES modules, with a `.svelte` import taking the general
+component type Svelte declares for it.
+
+**The browser's own things need no types file.** TypeScript's DOM library declares every one
+under its real name (`Element`, `HTMLInputElement`, `ShadowRoot`, `EventTarget`,
+`KeyboardEvent`), and JSDoc refers to them by that name with no import. Both `jsconfig.json`
+files list `DOM` in `lib`.
 
 When writing or changing a JavaScript module:
 
@@ -134,3 +142,7 @@ comment for `no-explicit-any` or `tranquil-types/no-any`: there are no inline ex
 Plain JavaScript is checked only in the editor today: no lint step runs `checkJs` yet, because it
 needs the TypeScript compiler and Atom's type declarations, which the editor fetches for itself.
 Until one does, step 6 above is the check, and a review of the Problems panel catches the rest.
+
+`ui/` uses nothing of Atom's (what it needs of the app is passed in), so it can also be checked
+from a terminal, with the app's TypeScript and Node 20.16.0: in tranquil-automations `ui/`,
+`../../tranquil-client/node_modules/.bin/tsc -p jsconfig.json` prints nothing when it is clean.

@@ -92,6 +92,8 @@ stops paying. Newest last:
 - [2026-11-09 lists of names: checked against where they come from, held to one source](learnings/2026-11-09-lists-of-names.md)
 - [2026-11-23 reading a tagged string: from hand-sliced checks to a table you can read at a glance](learnings/2026-11-23-trigger-parsing.md)
 - [2026-11-23 docs that copy code: delete the copy, or test it against the source](learnings/2026-11-23-docs-that-copy-code.md)
+- [2026-12-07 one disk read, not one per name](learnings/2026-12-07-free-name.md)
+- [2026-12-07 fewer constants to keep in step](learnings/2026-12-07-constants.md)
 
 ## Adding to this repo
 

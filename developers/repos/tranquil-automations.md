@@ -11,7 +11,8 @@ runs them as sandboxed Deno subprocesses (ADR-0022) and gives them the SDK they 
 - `deno/`: the SDK, shipped as loose `.ts` files that user scripts import.
   - `mod.ts` (public surface), `tabs.ts`, `page.ts`, `forms/` (targeting, fill, accessible names),
     `guard.ts` (`sites=` and the submit guard), `sites.ts` (which pages a `sites=` list allows,
-    shared with the workbook view), `log.ts`, `context.ts`, `cdp.ts`, `rpc.ts`,
+    shared with the workbook view), `workbook-file.ts` (the name ending that makes a file a
+    workbook and the data folder it owns, shared the same way), `log.ts`, `context.ts`, `cdp.ts`, `rpc.ts`,
     `transport.ts`, `handle.ts`, `main.ts` (the entry the runner starts);
   - `grants.ts`: the one typed list of grant names (`Capability`) and what each implies. SDK
     checks and the lint plugin take grants from it; `lib/permissions.js` keeps a JavaScript copy

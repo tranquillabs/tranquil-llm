@@ -51,6 +51,13 @@ there and commit `dist/`.
 
 - **Svelte, nothing else.** No React, Vue or other framework. Skeleton also ships React
   components; use only its Svelte ones.
+- **No interface built by hand in `lib/`.** `document.createElement` for something a person
+  sees is the sign. That includes Pulsar's own widgets that take their content as DOM elements:
+  a list to pick from is not `atom-select-list` with hand-built rows, it is a Svelte component
+  shown in a modal panel (tranquil-automations `ui/workbook/TemplatePicker.svelte`, placed by
+  `lib/workbook-new.js`). The loader in `lib/` only places what the bundle draws: the pane or
+  panel, where focus goes, and what a choice does. The one element it may make is one that needs
+  the app's own stylesheets and is slotted in, such as a workbook's message box.
 - **A package not in the table above must be on the Svelte packages list** and still needs the
   person's approval, named and asked for before it is added. Nothing is installed or downloaded
   without asking first ([security-first.md](security-first.md#no-dependency-without-asking)).

@@ -29,6 +29,12 @@ Drive it with `smoke/lib/cdp.ts`: `connectAtom()`, then `evalInAtom()` and `wait
 `Cdp` class. This is also the tool for reproducing a reported bug without touching the live app
 (see [rules/working-together.md](../rules/working-together.md)); never puppeteer.
 
+- **`press()` and `type()` send real key presses,** which go through the app's keymap as a
+  person's do.
+- **Focus events need `focusPage(true)`.** In a window that isn't in front, `element.focus()`
+  moves `document.activeElement` but fires no `focus` or `focusin`, so a check that depends on
+  them passes or fails by what else is on screen. Turn it on first and off after.
+
 - **CDP evaluations return primitives.** Returning a model object (`returnByValue`) fails with
   "Object reference chain is too long".
 - **The editor only draws rows in view.** A check on a gutter decoration or line must scroll its

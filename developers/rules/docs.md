@@ -49,8 +49,12 @@ A lesson from a review, worth reusing beyond the change that taught it (how a pi
 easier to read, say), goes in tranquil-llm, not www-tranquil:
 `developers/learnings/YYYY-MM-DD-<topic>.md`, with frontmatter `title` and `description` above the
 header line, linked from the Learnings list in `developers/index.md`. Keep it short and mostly
-code: a line or two of context, then per change the before and after code and the improvement in a
-line; end with a few bullets on where the pattern stops paying. No essay. A delivery note may link
+code: the review observation that prompted it, quoted as it was written, then a line or two of
+context, then per change the before and after code and the improvement in a line; end with a few
+bullets on where the pattern stops paying. No essay. A heading states what improved ("The workbook
+ending is stated once, not in each file that uses it"), not the topic ("Shared constants"), so
+the list of headings alone says what the review changed. The title is a few words; the headings
+carry the detail. A delivery note may link
 it; the note says what shipped, the learning says what to do next time.
 
 ## Pages kept in step with code

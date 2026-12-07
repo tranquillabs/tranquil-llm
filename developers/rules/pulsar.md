@@ -63,6 +63,15 @@ ppm stub returning `[]`) caused bugs that following Pulsar would have avoided.
   true, so the editor grows to the height of its text and the pane cuts it off. The workspace
   passes `autoHeight: false` for a file it opens (`openTextFile`, `src/workspace.js`); an editor
   built by hand for a pane needs `atom.workspace.buildTextEditor({ autoHeight: false })`. Leave
-  it true only for an editor that sits inside a page and should grow, as a workbook's inputs do.
+  it true only for an editor that sits inside a page and should grow, as a workbook's message box
+  does.
+- **The browser's own fields (`input`, `select`, `textarea`) in a shadow root take no keys
+  unless the shadow host has `native-key-bindings`.** The keymap listens on the document, where
+  a key typed in a shadow root has the host as its target, so the class on the field itself does
+  nothing. And with the class on the host, Tab becomes `core:focus-next`, which looks for the
+  next `[tabindex]` in the document and leaves the shadow root. `mountInShadow`
+  (tranquil-automations `ui/common/mount.js`) handles both for every Svelte pane: the host has
+  the class only while a field has focus, and a Tab pressed in a field stops at the shadow root.
+  A field outside a shadow root takes the class itself, as before.
 
 Related: [owned-packages.md](owned-packages.md), [keyboard.md](keyboard.md).
