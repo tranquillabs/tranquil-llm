@@ -55,7 +55,11 @@ write an automation, and it must never be read as instructions for working on an
   - `test/structure_test.ts`: the conventions above hold;
   - `test/users/writing_automations_test.ts`: the automation user guide matches the SDK in the sibling
     `tranquil-automations` repo (the core exports are mentioned, the error table lists exactly the
-    SDK's error codes, every example type-checks and starts with the pointer line).
+    SDK's error codes, every example type-checks and starts with the pointer line);
+  - `test/users/workbooks_test.ts`: the workbook user guide matches the workbook format in
+    `tranquil-automations` (its block table lists exactly the format's block kinds, and its
+    example template and workbook read with no warnings, through a checker run with that repo's
+    `deno.json`), and its wait ends when the file changes, printing the change.
 
   `deno.json` declares where the SDK is (`tranquil/automation`, the same mapping
   tranquil-test-suite uses) and names this repo `tranquil-llm/`, so tests resolve paths through
