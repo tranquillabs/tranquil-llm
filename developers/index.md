@@ -94,6 +94,7 @@ stops paying. Newest last:
 - [2026-11-23 docs that copy code: delete the copy, or test it against the source](learnings/2026-11-23-docs-that-copy-code.md)
 - [2026-12-07 one disk read, not one per name](learnings/2026-12-07-free-name.md)
 - [2026-12-07 fewer constants to keep in step](learnings/2026-12-07-constants.md)
+- [2026-12-07 one parse decides what runs and what is drawn](learnings/2026-12-07-one-parse.md)
 
 ## Adding to this repo
 

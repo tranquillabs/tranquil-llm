@@ -22,6 +22,8 @@ view. It doesn't cover:
 | An ORM, if one is needed | Drizzle, through the Svelte CLI's `drizzle` add-on[^drizzle] |
 | Markdown Tranquil writes itself, at build time | mdsvex, through the Svelte CLI's `mdsvex` add-on[^mdsvex] |
 | Markdown read at run time (from pages, an LLM, a person) | The shared layer's Markdown component: svelte-exmarkdown and rehype-sanitize. Never mdsvex, which compiles Markdown into Svelte code |
+| Parsing Markdown, to draw it or to read structure from it | `parseMarkdown` in the shared layer (`ui/common/markdown/parse.ts`): micromark with GFM and front matter, the one place a parser is set up. Whatever reads the text and whatever draws it use the same tree (ADR-0033). Never a pattern over lines |
+| YAML, such as front matter | The `yaml` package, whose document API edits a file and keeps its comments. Never a hand-written reader |
 
 More Svelte-specific packages will be added here over time.
 
@@ -41,6 +43,19 @@ package to use (ADR-0032).
 - **A service and the feature's other logic** in `ui/<feature>/`, as TypeScript, which do the
   work that needs Node or Pulsar and draw nothing. Pulsar and the package's other code are passed
   in, so they are typed and tested with stand-ins. Components never touch files themselves.
+
+**Styles that draw nothing in a shadow root.** Tailwind and Skeleton are written for a whole
+document, and what a shadow root doesn't give them fails without an error: the class is there
+and nothing is drawn. `ui/common/` supplies three such things, each with a unit test:
+
+- the starting values of Tailwind's variables, which `@property` can't set in a shadow root
+  (`host-css.ts`): borders, rings and shadows need them;
+- the variables Skeleton leaves to a theme (`styles/tranquil-ui-theme.less`);
+- `box-sizing: border-box`, which Preflight would have set (`base.css`).
+
+The first time a component uses a kind of Skeleton or Tailwind class nothing else uses yet (a
+form field, a ring, a shadow), put a line in the manual checklist that says what it should look
+like. A smoke suite can't see it and a unit test doesn't draw it.
 
 Feature code imports the shared layer only through `ui/common/index.js` (Svelte code) or
 `ui/common/core.ts` (plain TypeScript), and `ui/common` imports nothing outside itself. Types go in

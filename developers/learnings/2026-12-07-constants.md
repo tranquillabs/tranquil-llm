@@ -85,4 +85,5 @@ const OUTPUT_CAP = OUTPUT_HEAD + OUTPUT_TAIL;
 - A pattern only this file uses (`FENCE`, `TASK`, `TOKEN`) stays a constant in it.
 - Two rules that look alike aren't one: `STEP_ID` and `INPUT_ID` differ on the first character,
   on purpose.
-- A limit of a file format isn't a setting. It must be the same whoever writes the file.
+- A limit isn't a setting until someone needs to change it. It still needs its reason written
+  beside it: deriving one number from two didn't say why either was chosen.

@@ -35,7 +35,14 @@ runs them as sandboxed Deno subprocesses (ADR-0022) and gives them the SDK they 
   - `pane-controls*.js`, `tab-controls.js`, `tree-view-controls.js`, `vertical-tabs-view.js`,
     `folder-counts.js`, `row-actions.js`: workspace UI;
   - `settings.js`, `call-in-page.js`.
-- `test/`: mirrors the source (`test/deno/…`, `test/lib/…`).
+- `ui/`: the Svelte side, built into `dist/` ([rules/frontend.md](../rules/frontend.md)).
+  - `common/`: the shared layer, with the one Markdown parser (`markdown/parse.ts`);
+  - `workbook/`: the workbook view and its service, with the file format in `format/`, one file
+    per concern (`doc.ts` reads the parsed tree, `front-matter.ts` the YAML, `blocks.ts`,
+    `edits.ts`, `template.ts`). ADR-0033 says why it is built on parsers.
+  - Its packages are named twice, in `ui/package.json` for the bundle and in `deno.json` for
+    the tests; `test/ui/packages_test.ts` holds the two together.
+- `test/`: mirrors the source (`test/deno/…`, `test/lib/…`, `test/ui/…`).
 - `docs/README.md`: points to the published docs.
 
 The rules for LLMs writing automations are not here: they live in tranquil-llm
