@@ -13,6 +13,6 @@
     "strict": true
   },
   "tasks": {
-    "test": "deno test --allow-read=.,../tranquil-automations,$TMPDIR --allow-write=$TMPDIR --allow-run=deno --allow-env=TMPDIR,HOME,DENO_DIR test/"
+    "test": "deno test --allow-read=.,../tranquil-automations,$TMPDIR --allow-write=$TMPDIR --allow-run=deno,sh --allow-env=TMPDIR,HOME,DENO_DIR test/"
   }
 }

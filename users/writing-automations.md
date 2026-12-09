@@ -89,7 +89,7 @@ what it may do in its permission header. So it needs no build setup: no `deno.js
 
 1. **Find the targets.** You cannot see the page. Ask the person to open it in Tranquil and run a
    first version that prints the fields (`console.log(await tab.fields())` needs only `tabs`), then
-   to paste what the Runs panel shows. Each field comes with a `target` checked to match it and
+   to paste what the Runs panel shows (in a workbook, read the step's output instead). Each field comes with a `target` checked to match it and
    nothing else. `tab.clickables()` lists buttons and links the same way.
 2. **Ask about the fields.** With the field list, ask the second round: required fields the data
    doesn't cover, options that don't match the data, optional questions to fill or leave. Wait for
@@ -150,14 +150,15 @@ Which tab a script gets:
 - `tabs.active()` is the page the person meant, decided when the run starts: the browser tab
   with focus, else the one web page showing in a pane (beside the script, say). With no web page
   showing, or more than one, it fails; it never guesses and never opens a tab.
-- A script that works on a known site names it: `tabs.find(url)` for a page that's open,
-  `tabs.open(url)` to open it.
+- A script run on its own that works on a known site names it: `tabs.find(url)` for a page
+  that's open, `tabs.open(url)` to open it.
 - `tabs.triggered()` is the tab whose page load started the run (a URL-triggered script).
 - `context.trigger` says what started the run: `{ kind: "manual" }`, `{ kind: "command", name }`
   (a registered command), `{ kind: "url", url }` (a page load), or `{ kind: "workbook", path,
   folder }` (a workbook step; `folder` is the workbook's data folder).
 
-A script run as a workbook step works in the pane to the workbook's right:
+A script run as a workbook step works in the pane to the workbook's right. Working in a workbook
+has rules of its own, in `~/.tranquil/llm/workbooks.md`.
 
 - `tabs.active()` and `tabs.triggered()` are both the tab showing there when the person clicked
   Run. The step's Run is offered only while that tab is on a page the script's `sites=` allows.
@@ -176,6 +177,11 @@ A script run as a workbook step works in the pane to the workbook's right:
   ````
 
 - A step's data goes in `context.trigger.folder`, the folder named after the workbook.
+- A step that writes to a page and may run again keeps the person's changes: when a value differs
+  from what the step wrote last time, it leaves it and says so in its output. It records what it
+  wrote in `context.trigger.folder` to tell.
+- The step's output is written into the workbook under it: read it there instead of asking the
+  person to paste what the Runs panel shows.
 
 ## The SDK form methods
 

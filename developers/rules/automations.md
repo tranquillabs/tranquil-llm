@@ -3,9 +3,11 @@
 # Automations
 
 These rules are for changing Tranquil's automation runner and SDK (tranquil-automations). The rules
-a user's LLM follows to *write* an automation are product content:
-[`users/writing-automations.md`](../../users/writing-automations.md), published to
-`~/.tranquil/llm/writing-automations.md`.
+a user's LLM follows are product content, published to `~/.tranquil/llm/`:
+
+- [`users/writing-automations.md`](../../users/writing-automations.md): writing an automation;
+- [`users/workbooks.md`](../../users/workbooks.md): working in a workbook, which every workbook's
+  `rules:` front-matter key names.
 
 ## An automation needs no build setup (ADR-0027)
 
@@ -60,6 +62,9 @@ files.
 - A change to the SDK's public surface (exports, error codes, options) updates
   `users/writing-automations.md` in the same change; `deno task test` in tranquil-llm fails until it
   does.
+- A change to the workbook format (a block kind, a front-matter key, what makes a step id or a
+  template input valid) updates `users/workbooks.md` in the same change. Its test holds the block
+  table to the format's kinds and reads the guide's examples with the format itself.
 
 ## The SDK works from web standards (ADR-0026)
 
